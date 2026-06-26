@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1b2a" />
+  <meta name="description" content="Stromkreis – ein Schiebe-Puzzle. Wische ganze Reihen, leite den Strom ans Ziel." />
+  <title>Stromkreis</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Startbildschirm -->
+    <section id="screen-start" class="screen is-active">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="spark"></span>
+        </div>
+        <h1 class="brand-title">Stromkreis</h1>
+        <p class="brand-sub">Wische ganze Reihen. Leite den Strom ans Ziel.</p>
+      </div>
+
+      <div class="start-stats">
+        <div class="stat">
+          <span class="stat-label">Level</span>
+          <span class="stat-value" id="start-level">1</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Beste Serie</span>
+          <span class="stat-value" id="start-streak">0</span>
+        </div>
+      </div>
+
+      <div class="start-actions">
+        <button id="btn-continue" class="btn btn-primary">Weiterspielen</button>
+        <button id="btn-newgame" class="btn btn-ghost">Neues Spiel</button>
+        <button id="btn-howto" class="btn btn-ghost">Anleitung</button>
+      </div>
+
+      <p class="hint" id="offline-note">Funktioniert offline · zur Startseite hinzufügbar</p>
+    </section>
+
+    <!-- Spielbildschirm -->
+    <section id="screen-game" class="screen">
+      <header class="game-bar">
+        <button id="btn-back" class="icon-btn" aria-label="Zurück zum Menü">‹</button>
+        <div class="bar-center">
+          <span class="bar-level">Level <b id="game-level">1</b></span>
+        </div>
+        <button id="btn-restart" class="icon-btn" aria-label="Level neu starten">↺</button>
+      </header>
+
+      <div class="moves-row">
+        <div class="moves-box">
+          <span class="moves-num" id="moves-used">0</span>
+          <span class="moves-label">Züge</span>
+        </div>
+        <div class="par-track" id="par-track" aria-hidden="true"></div>
+        <div class="moves-box moves-box--par">
+          <span class="moves-num" id="moves-par">0</span>
+          <span class="moves-label">Par</span>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <canvas id="board" aria-label="Spielfeld"></canvas>
+        <div id="win-overlay" class="win-overlay">
+          <div class="win-card">
+            <div class="win-icon" aria-hidden="true">✦</div>
+            <h2 class="win-title" id="win-title">Verbunden!</h2>
+            <p class="win-sub" id="win-sub"></p>
+            <div class="win-rating" id="win-rating" aria-hidden="true"></div>
+            <button id="btn-next" class="btn btn-primary">Nächstes Level</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="game-hint" id="game-hint">Wische über eine Reihe oder Spalte, um sie zu rollen.</p>
+    </section>
+
+    <!-- Anleitung -->
+    <section id="screen-howto" class="screen">
+      <header class="game-bar">
+        <button id="btn-howto-back" class="icon-btn" aria-label="Zurück">‹</button>
+        <div class="bar-center"><span class="bar-level">Anleitung</span></div>
+        <span class="icon-btn icon-btn--ghost" aria-hidden="true"></span>
+      </header>
+      <div class="howto">
+        <div class="howto-step">
+          <div class="howto-badge">1</div>
+          <div>
+            <h3>Quelle und Ziel</h3>
+            <p>Jeder farbige Ring ist eine <b>Quelle</b>. Der gleichfarbige Stern ist sein <b>Ziel</b>. Verbinde beide mit einer durchgehenden Leitung.</p>
+          </div>
+        </div>
+        <div class="howto-step">
+          <div class="howto-badge">2</div>
+          <div>
+            <h3>Reihen rollen</h3>
+            <p>Wische waagerecht, um eine ganze <b>Reihe</b> zu verschieben. Wische senkrecht für eine <b>Spalte</b>. Kacheln, die hinausrollen, kommen auf der anderen Seite zurück.</p>
+          </div>
+        </div>
+        <div class="howto-step">
+          <div class="howto-badge">3</div>
+          <div>
+            <h3>Par schlagen</h3>
+            <p>Jedes Level hat eine <b>Par-Zahl</b> – die kürzeste Lösung. Schaffst du es in Par oder weniger, gibt es drei Sterne.</p>
+          </div>
+        </div>
+        <div class="howto-step">
+          <div class="howto-badge">!</div>
+          <div>
+            <h3>Mehrere Farben</h3>
+            <p>Spätere Level haben zwei Stromkreise. Die Leitungen dürfen sich <b>kreuzen</b>, aber jede Farbe muss ihr eigenes Ziel erreichen.</p>
+          </div>
+        </div>
+        <button id="btn-howto-play" class="btn btn-primary btn-block">Los geht's</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
